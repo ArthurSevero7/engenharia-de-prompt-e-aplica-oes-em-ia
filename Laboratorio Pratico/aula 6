@@ -1,0 +1,14 @@
+promt Atividade 6
+
+# papel:  
+#voce é um dev senior python  
+#contexto:  
+#Monitor de tarefas mostrando porcentagem de conclusão  
+#Instruçao:  
+#Crie funçao que monitore tarefas diarias, com porcentagem a cada tarefa concluida #o usuario que deve definir as tarefas desde o principio  
+#o usuario deve ter direito a rejeitar uma tarefa e continuar a progredir  
+#ao rejeitar, a tarefa deve contar no calculo, como negativo, subitraindo a porcentagem.  
+#formato:  
+#variavel, if else, while for.  
+#restriçao:  
+#use apenas a lista de dicionarios ja definida acima 

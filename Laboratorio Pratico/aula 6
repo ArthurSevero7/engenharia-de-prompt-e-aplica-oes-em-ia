@@ -12,3 +12,147 @@ promt Atividade 6
 #variavel, if else, while for.  
 #restriçao:  
 #use apenas a lista de dicionarios ja definida acima 
+
+
+codigo : 
+from typing import List, Dict 
+
+  
+
+Tarefa = Dict[str, str | bool] 
+
+  
+
+  
+
+def definir_tarefas() -> List[Tarefa]: 
+
+    """ 
+
+    Solicita ao usuário a definição das tarefas iniciais. 
+
+    Retorna uma lista de dicionários representando cada tarefa. 
+
+    """ 
+
+    tarefas: List[Tarefa] = [] 
+
+    quantidade_tarefas: int = int(input("Quantas tarefas deseja adicionar? ")) 
+
+  
+
+    for i in range(quantidade_tarefas): 
+
+        nome_tarefa: str = input(f"Digite o nome da tarefa {i + 1}: ") 
+
+        if nome_tarefa.strip() != "": 
+
+            tarefas.append( 
+
+                {"nome": nome_tarefa, "concluida": False, "rejeitada": False} 
+
+            ) 
+
+        else: 
+
+            print("Nome inválido. Tarefa não adicionada.") 
+
+  
+
+    return tarefas 
+
+  
+
+  
+
+def calcular_progresso(concluidas: int, rejeitadas: int, total: int) -> float: 
+
+    """ 
+
+    Calcula o progresso considerando tarefas concluídas e rejeitadas. 
+
+    Rejeitadas contam como negativo. 
+
+    """ 
+
+    return ((concluidas - rejeitadas) / total) * 100 
+
+  
+
+  
+
+def monitorar_tarefas(tarefas: List[Tarefa]) -> None: 
+
+    """ 
+
+    Monitora as tarefas, permitindo concluir, rejeitar ou pular. 
+
+    Exibe a porcentagem de progresso a cada ação. 
+
+    """ 
+
+    total: int = len(tarefas) 
+
+    concluidas: int = 0 
+
+    rejeitadas: int = 0 
+
+  
+
+    while concluidas + rejeitadas < total: 
+
+        for tarefa in tarefas: 
+
+            if not tarefa["concluida"] and not tarefa["rejeitada"]: 
+
+                print(f"Tarefa atual: {tarefa['nome']}") 
+
+                resposta: str = input("Concluir (c), Rejeitar (r), ou Pular (p)? ") 
+
+  
+
+                if resposta.lower() == "c": 
+
+                    tarefa["concluida"] = True 
+
+                    concluidas += 1 
+
+                elif resposta.lower() == "r": 
+
+                    tarefa["rejeitada"] = True 
+
+                    rejeitadas += 1 
+
+                else: 
+
+                    print("Tarefa ainda pendente.\n") 
+
+                    continue 
+
+  
+
+                progresso: float = calcular_progresso(concluidas, rejeitadas, total) 
+
+                print(f"Progresso: {progresso:.2f}%\n") 
+
+  
+
+        if concluidas + rejeitadas == total: 
+
+            print("Processo finalizado!") 
+
+            progresso_final: float = calcular_progresso(concluidas, rejeitadas, total) 
+
+            print(f"Progresso final: {progresso_final:.2f}%") 
+
+  
+
+  
+
+# Fluxo principal 
+
+tarefas: List[Tarefa] = definir_tarefas() 
+
+monitorar_tarefas(tarefas) 
+
+ 
